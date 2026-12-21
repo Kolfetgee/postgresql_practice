@@ -12,5 +12,5 @@ oi.unit_price,
 oi.quantity * oi.unit_price AS item_total
 FROM customers c
 JOIN orders o ON o.customer_id = c.id
-JOIN order_items oi ON oi.order_id = o.id
+LEFT JOIN order_items oi ON oi.order_id = o.id
 ORDER BY c.id, o.id, oi.id;
