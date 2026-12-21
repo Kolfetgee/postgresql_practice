@@ -12,6 +12,6 @@ SUM(ot.calculated_total) AS total_spent
 FROM customers c
 JOIN orders o ON o.customer_id = c.id
 JOIN order_totals ot ON ot.order_id = o.id
-GROUP BY c.name
+GROUP BY c.id, c.name
 HAVING SUM(ot.calculated_total) > 500
 ORDER BY total_spent DESC;

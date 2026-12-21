@@ -7,7 +7,7 @@ RETURNING id
 ),
 new_order AS (
 INSERT INTO orders (customer_id, order_date, total)
-SELECT id, '2023-10-10', 0.00
+SELECT id, '2023-10-10', 190.00
 FROM new_customer
 RETURNING id
 )

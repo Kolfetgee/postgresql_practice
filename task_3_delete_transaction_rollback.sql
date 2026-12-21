@@ -32,6 +32,8 @@ AND order_id = 2;
 DELETE FROM customers
 WHERE id = 3;
 
+UPDATE orders SET total = 0.00 WHERE id = 2;
+
 COMMIT;
 
 SELECT * FROM order_items WHERE product_name = 'Book';

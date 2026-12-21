@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS order_items CASCADE;
-DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS customers CASCADE;
+BEGIN;
 
 CREATE TABLE customers (
 id SERIAL PRIMARY KEY,
@@ -29,10 +27,10 @@ INSERT INTO customers (name, email) VALUES
 ('Charlie Brown', 'charlie@example.com');
 
 INSERT INTO orders (customer_id, order_date, total) VALUES
-(1, '2023-10-01', 150.00),
-(1, '2023-10-05', 75.50),
-(2, '2023-10-03', 200.00),
-(3, '2023-10-07', 100.00);
+(1, '2023-10-01', 1050.00),
+(1, '2023-10-05', 75.51),
+(2, '2023-10-03', 850.00),
+(3, '2023-10-07', 300.00);
 
 INSERT INTO order_items (order_id, product_name, quantity, unit_price) VALUES
 (1, 'Laptop', 1, 1000.00),
@@ -41,6 +39,8 @@ INSERT INTO order_items (order_id, product_name, quantity, unit_price) VALUES
 (3, 'Phone', 1, 800.00),
 (3, 'Case', 1, 50.00),
 (4, 'Tablet', 1, 300.00);
+
+COMMIT;
 
 SELECT
 c.name,
